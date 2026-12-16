@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CodeRunner — run C, C++, Java, Python and C# programs online." />
+  <title>CodeRunner — Online Compiler</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">&lt;/&gt;</div>
+      <div>
+        <h1>CodeRunner</h1>
+        <p>Online compiler for C, C++, Java, Python and C#</p>
+      </div>
+    </div>
+
+    <div class="toolbar" aria-label="Compiler controls">
+      <label class="language-label">
+        Language
+        <select id="languageSelect" aria-label="Programming language">
+          <option value="c">C</option>
+          <option value="cpp">C++</option>
+          <option value="java">Java</option>
+          <option value="python" selected>Python</option>
+          <option value="csharp">C#</option>
+        </select>
+      </label>
+      <button id="runBtn" class="button primary" type="button">▶ Run</button>
+      <button id="exampleBtn" class="button" type="button">Example</button>
+      <button id="themeBtn" class="button" type="button" aria-label="Toggle colour theme">☀ Theme</button>
+    </div>
+  </header>
+
+  <nav class="mobile-tabs" aria-label="Workspace panels">
+    <button type="button" data-tab="editor" class="active">Editor</button>
+    <button type="button" data-tab="input">Input</button>
+    <button type="button" data-tab="output">Output</button>
+  </nav>
+
+  <main class="workspace">
+    <section class="panel editor-panel active" data-panel="editor" aria-labelledby="editorHeading">
+      <div class="panel-header">
+        <div>
+          <h2 id="editorHeading">Code</h2>
+          <span id="fileName" class="file-name">main.py</span>
+        </div>
+        <div class="panel-actions">
+          <label class="font-control">
+            Font
+            <input id="fontSize" type="range" min="12" max="22" value="15" aria-label="Editor font size" />
+          </label>
+          <label class="check-control">
+            <input id="wrapToggle" type="checkbox" />
+            Wrap
+          </label>
+          <button id="copyBtn" class="small-button" type="button">Copy</button>
+          <button id="downloadBtn" class="small-button" type="button">Download</button>
+          <button id="resetBtn" class="small-button" type="button">Reset</button>
+        </div>
+      </div>
+
+      <div class="editor-shell">
+        <pre id="lineNumbers" aria-hidden="true">1</pre>
+        <textarea
+          id="codeEditor"
+          spellcheck="false"
+          autocomplete="off"
+          autocapitalize="off"
+          aria-label="Source code editor"
+        ></textarea>
+      </div>
+      <p class="hint">Press Ctrl/Cmd + Enter to run. Your code is autosaved in this browser for each language.</p>
+    </section>
+
+    <aside class="side-column">
+      <section class="panel input-panel" data-panel="input" aria-labelledby="inputHeading">
+        <div class="panel-header">
+          <h2 id="inputHeading">Input (stdin)</h2>
+          <button id="clearInputBtn" class="small-button" type="button">Clear</button>
+        </div>
+        <textarea
+          id="stdinInput"
+          class="io-textarea"
+          spellcheck="false"
+          placeholder="Type program input here, for example: 20 22"
+          aria-label="Standard input"
+        ></textarea>
+      </section>
+
+      <section class="panel output-panel" data-panel="output" aria-labelledby="outputHeading">
+        <div class="panel-header">
+          <h2 id="outputHeading">Output</h2>
+          <button id="clearOutputBtn" class="small-button" type="button">Clear</button>
+        </div>
+
+        <div id="statusBar" class="status-bar idle" role="status" aria-live="polite">
+          Ready to run.
+        </div>
+
+        <div id="metaBar" class="meta-bar" aria-label="Run details"></div>
+
+        <h3>Stdout</h3>
+        <pre id="stdoutOutput" class="output-box">Program output will appear here.</pre>
+
+        <h3>Stderr / compiler messages</h3>
+        <pre id="stderrOutput" class="output-box error-box">No errors.</pre>
+      </section>
+
+      <section class="panel history-panel" aria-labelledby="historyHeading">
+        <div class="panel-header">
+          <h2 id="historyHeading">Recent runs</h2>
+          <button id="clearHistoryBtn" class="small-button" type="button">Clear</button>
+        </div>
+        <ul id="historyList" class="history-list">
+          <li class="empty-history">No runs yet.</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <footer>
+    Code is sent to a sandboxed execution service (Paiza.IO, with Wandbox as fallback) to compile and run.
+    Do not paste passwords, API keys or other secrets into programs.
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

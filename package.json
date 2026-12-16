@@ -1,0 +1,16 @@
+{
+  "description": "A responsive online compiler for C, C++, Java, Python and C#.",
+  "engines": {
+    "node": ">=18"
+  },
+  "name": "coderunner-online-compiler",
+  "private": true,
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js",
+    "test": "node --test",
+    "test:live": "node scripts/live-execution.mjs"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}
